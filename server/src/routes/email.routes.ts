@@ -12,6 +12,7 @@ import {
   createJob,
   updateJobResult,
   completeJob,
+  startJob,
   getJob,
 } from '../services/job.service';
 import { validateRecipients } from '../utils/validators';
@@ -25,14 +26,13 @@ if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
-// Configure multer for file uploads
+// Configure multer for file uploads — preserve original filenames
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
     cb(null, uploadsDir);
   },
   filename: (_req, file, cb) => {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-    cb(null, uniqueSuffix + path.extname(file.originalname));
+    cb(null, file.originalname);
   },
 });
 
@@ -125,13 +125,14 @@ router.post('/send-emails', async (req: Request, res: Response, next: NextFuncti
       smtpConfig,
       delay = 5000,
       resumePath,
+      scheduledTime,
     } = req.body as SendEmailsRequest;
 
     // Validate recipients
     const { valid, invalid } = validateRecipients(recipients);
 
-    // Create a background job
-    const job = createJob(valid.length + invalid.length);
+    // Create a background job (with optional schedule)
+    const job = createJob(valid.length + invalid.length, scheduledTime);
 
     // Immediately mark invalid recipients as failed
     invalid.forEach(({ recipient, reason }) => {
@@ -154,6 +155,17 @@ router.post('/send-emails', async (req: Request, res: Response, next: NextFuncti
 
     // Process emails in the background (async, non-blocking)
     (async () => {
+      // If scheduled, wait until the scheduled time
+      if (scheduledTime) {
+        const waitMs = new Date(scheduledTime).getTime() - Date.now();
+        if (waitMs > 0) {
+          console.log(`⏰ Job ${job.id} scheduled for ${scheduledTime} (waiting ${Math.round(waitMs / 1000)}s)`);
+          await new Promise((resolve) => setTimeout(resolve, waitMs));
+        }
+        startJob(job.id);
+        console.log(`▶ Job ${job.id} starting now`);
+      }
+
       const transport = createTransport(smtpConfig);
 
       for (let i = 0; i < valid.length; i++) {

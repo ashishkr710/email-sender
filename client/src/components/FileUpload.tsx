@@ -17,6 +17,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onRecipientsLoaded, onResumeUpl
   const [error, setError] = useState('');
   const [recipientCount, setRecipientCount] = useState(0);
   const [parseErrors, setParseErrors] = useState<string[]>([]);
+  const [parsedRecipients, setParsedRecipients] = useState<Recipient[]>([]);
 
   const excelInputRef = useRef<HTMLInputElement>(null);
   const resumeInputRef = useRef<HTMLInputElement>(null);
@@ -41,6 +42,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onRecipientsLoaded, onResumeUpl
       if (result.success && result.recipients) {
         setRecipientCount(result.recipients.length);
         setParseErrors(result.errors || []);
+        setParsedRecipients(result.recipients);
         onRecipientsLoaded(result.recipients, result.errors || []);
       } else {
         setError(result.message || 'Failed to parse Excel file');
@@ -139,6 +141,43 @@ const FileUpload: React.FC<FileUploadProps> = ({ onRecipientsLoaded, onResumeUpl
             {parseErrors.slice(0, 5).map((err, i) => <li key={i}>{err}</li>)}
             {parseErrors.length > 5 && <li>...and {parseErrors.length - 5} more</li>}
           </ul>
+        </div>
+      )}
+
+      {/* Data Preview Table — after successful upload */}
+      {parsedRecipients.length > 0 && (
+        <div className="data-preview">
+          <div className="data-preview-header">
+            <h3>📋 Extracted Data Preview</h3>
+            <span className="badge badge-info">{parsedRecipients.length} rows</span>
+          </div>
+          <table className="data-preview-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Title</th>
+                <th>Company</th>
+              </tr>
+            </thead>
+            <tbody>
+              {parsedRecipients.slice(0, 10).map((r, i) => (
+                <tr key={i}>
+                  <td style={{ color: 'var(--text-muted)' }}>{i + 1}</td>
+                  <td>{r.name}</td>
+                  <td style={{ color: 'var(--success)' }}>{r.email}</td>
+                  <td>{r.title}</td>
+                  <td style={{ color: 'var(--text-accent)' }}>{r.company}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {parsedRecipients.length > 10 && (
+            <div className="data-preview-more">
+              ...and {parsedRecipients.length - 10} more recipient(s)
+            </div>
+          )}
         </div>
       )}
 

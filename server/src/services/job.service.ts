@@ -13,13 +13,14 @@ function generateId(): string {
 /**
  * Create a new job to track email sending progress
  */
-export function createJob(total: number): Job {
+export function createJob(total: number, scheduledTime?: string): Job {
   const job: Job = {
     id: generateId(),
-    status: 'running',
+    status: scheduledTime ? 'scheduled' : 'running',
     total,
     results: [],
     createdAt: new Date(),
+    scheduledTime,
   };
   jobs.set(job.id, job);
   return job;
@@ -39,6 +40,15 @@ export function updateJobResult(jobId: string, result: SendResult): void {
   } else {
     job.results.push(result);
   }
+}
+
+/**
+ * Transition a job from 'scheduled' to 'running'
+ */
+export function startJob(jobId: string): void {
+  const job = jobs.get(jobId);
+  if (!job) return;
+  job.status = 'running';
 }
 
 /**

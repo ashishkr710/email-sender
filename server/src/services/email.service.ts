@@ -22,7 +22,7 @@ export function createTransport(config: SmtpConfig): nodemailer.Transporter {
 }
 
 /**
- * Replace placeholders {name}, {title}, {email} in the email template
+ * Replace placeholders {name}, {title}, {company}, {email} in the email template
  * with actual recipient data
  */
 export function generateEmail(
@@ -33,12 +33,13 @@ export function generateEmail(
     return text
       .replace(/{name}/gi, recipient.name)
       .replace(/{title}/gi, recipient.title)
+      .replace(/{company}/gi, recipient.company)
       .replace(/{email}/gi, recipient.email);
   };
 
   return {
     subject: replacePlaceholders(template.subject),
-    body: replacePlaceholders(template.body),
+    body: replacePlaceholders(template.body).replace(/\n/g, '<br>'),
   };
 }
 

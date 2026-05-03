@@ -31,6 +31,7 @@ export async function sendEmails(payload: {
   smtpConfig: SmtpConfig;
   delay: number;
   resumePath?: string;
+  scheduledTime?: string;
 }): Promise<{ success: boolean; jobId?: string; totalValid?: number; totalInvalid?: number; message?: string }> {
   const res = await fetch(`${API_BASE}/send-emails`, {
     method: 'POST',

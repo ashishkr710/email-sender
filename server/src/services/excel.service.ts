@@ -4,7 +4,7 @@ import { isValidEmail } from '../utils/validators';
 
 /**
  * Parse an Excel (.xlsx) file and extract recipient data.
- * Expects columns: Name, Email, Title (case-insensitive)
+ * Expects columns: Name, Email, Title, Company (case-insensitive)
  */
 export function parseExcelFile(filePath: string): {
   recipients: Recipient[];
@@ -38,6 +38,7 @@ export function parseExcelFile(filePath: string): {
     const name = normalizedRow['name'];
     const email = normalizedRow['email'];
     const title = normalizedRow['title'];
+    const company = normalizedRow['company'];
     const rowNum = index + 2; // +2 because row 1 is headers, data starts at row 2
 
     // Check for missing required fields
@@ -68,6 +69,7 @@ export function parseExcelFile(filePath: string): {
       name: name ? String(name).trim() : 'Unknown',
       email: emailStr,
       title: title ? String(title).trim() : 'Unknown',
+      company: company ? String(company).trim() : 'Unknown',
     });
   });
 

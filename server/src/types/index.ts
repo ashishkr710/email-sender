@@ -3,6 +3,7 @@ export interface Recipient {
   name: string;
   email: string;
   title: string;
+  company: string;
 }
 
 /** Email template with placeholder support */
@@ -31,10 +32,11 @@ export interface SendResult {
 /** Background email sending job */
 export interface Job {
   id: string;
-  status: 'running' | 'completed';
+  status: 'scheduled' | 'running' | 'completed';
   total: number;
   results: SendResult[];
   createdAt: Date;
+  scheduledTime?: string;
 }
 
 /** Request body for the send-emails endpoint */
@@ -44,4 +46,5 @@ export interface SendEmailsRequest {
   smtpConfig: SmtpConfig;
   delay: number;
   resumePath?: string;
+  scheduledTime?: string;
 }

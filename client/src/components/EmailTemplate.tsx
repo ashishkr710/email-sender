@@ -19,6 +19,7 @@ const EmailTemplate: React.FC<EmailTemplateProps> = ({
     return text
       .replace(/{name}/gi, sampleRecipient.name)
       .replace(/{title}/gi, sampleRecipient.title)
+      .replace(/{company}/gi, sampleRecipient.company)
       .replace(/{email}/gi, sampleRecipient.email);
   };
 
@@ -28,6 +29,7 @@ const EmailTemplate: React.FC<EmailTemplateProps> = ({
       <p className="section-subtitle">
         Compose your email using placeholders: <code style={{ color: 'var(--text-accent)' }}>{'{name}'}</code>,{' '}
         <code style={{ color: 'var(--text-accent)' }}>{'{title}'}</code>,{' '}
+        <code style={{ color: 'var(--text-accent)' }}>{'{company}'}</code>,{' '}
         <code style={{ color: 'var(--text-accent)' }}>{'{email}'}</code>
       </p>
 
@@ -47,7 +49,7 @@ const EmailTemplate: React.FC<EmailTemplateProps> = ({
           className="form-textarea"
           value={template.body}
           onChange={(e) => onChange({ ...template, body: e.target.value })}
-          placeholder={`Dear {name},\n\nI am writing to express my interest in the {title} position...\n\nBest regards,\nYour Name`}
+          placeholder={`Dear {name},\n\nI am writing to express my interest in a position at {company}. I noticed you are the {title} and I would love to connect.\n\nBest regards,\nYour Name`}
           rows={8}
         />
       </div>
@@ -80,7 +82,7 @@ const EmailTemplate: React.FC<EmailTemplateProps> = ({
           {template.body && (
             <div
               className="preview-body"
-              dangerouslySetInnerHTML={{ __html: renderPreview(template.body) }}
+              dangerouslySetInnerHTML={{ __html: renderPreview(template.body).replace(/\n/g, '<br>') }}
             />
           )}
         </div>

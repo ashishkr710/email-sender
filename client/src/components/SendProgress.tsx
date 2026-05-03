@@ -31,6 +31,40 @@ const SendProgress: React.FC<SendProgressProps> = ({ job, onReset }) => {
   const pending = job.total - sent - failed - sending;
   const progress = job.total > 0 ? ((sent + failed) / job.total) * 100 : 0;
   const isComplete = job.status === 'completed';
+  const isScheduled = job.status === 'scheduled';
+
+  // Scheduled waiting view
+  if (isScheduled && job.scheduledTime) {
+    return (
+      <div className="glass-card" style={{ textAlign: 'center', padding: '50px 32px' }}>
+        <div style={{ fontSize: '3rem', marginBottom: '16px' }}>🕐</div>
+        <h2 className="section-title">Emails Scheduled</h2>
+        <p className="section-subtitle">
+          Your {job.total} email(s) will be sent at
+        </p>
+        <div style={{
+          fontSize: '1.4rem',
+          fontWeight: 700,
+          color: 'var(--text-accent)',
+          margin: '16px 0',
+          padding: '12px 24px',
+          background: 'var(--bg-secondary)',
+          borderRadius: 'var(--radius-md)',
+          display: 'inline-block',
+        }}>
+          {new Date(job.scheduledTime).toLocaleString()}
+        </div>
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: '12px' }}>
+          ⏳ Keep this page open — emails will send automatically at the scheduled time
+        </p>
+        <div className="btn-group" style={{ justifyContent: 'center', marginTop: '24px' }}>
+          <button className="btn btn-secondary" onClick={onReset}>
+            ✗ Cancel
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="glass-card">

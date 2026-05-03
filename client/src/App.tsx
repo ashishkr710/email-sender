@@ -53,7 +53,7 @@ function App() {
     return () => clearInterval(interval);
   }, [jobId, pollJob]);
 
-  const handleSend = async () => {
+  const handleSend = async (scheduledTime: string | null = null) => {
     setStep(3);
     setSendError('');
     setJob(null);
@@ -65,6 +65,7 @@ function App() {
         smtpConfig,
         delay,
         resumePath: resumePath || undefined,
+        scheduledTime: scheduledTime || undefined,
       });
 
       if (result.success && result.jobId) {
@@ -134,6 +135,8 @@ function App() {
         {step === 2 && (
           <RecipientPreview
             recipients={recipients}
+            template={template}
+            onRecipientsChange={setRecipients}
             onBack={() => setStep(1)}
             onSend={handleSend}
           />
