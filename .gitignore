@@ -5,8 +5,6 @@ node_modules/
 dist/
 
 # Environment variables (contains SMTP credentials)
-.env
-.env.local
 .env.*.local
 
 # Uploaded files
@@ -21,10 +19,10 @@ npm-debug.log*
 Thumbs.db
 
 # IDE / Editor
-.vscode/
 .idea/
 *.swp
 *.swo
 
 
 *.xlsx
+config.bat

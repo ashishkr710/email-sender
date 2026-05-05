@@ -1,4 +1,4 @@
-<![CDATA[<div align="center">
+<div align="center">
 
 # 📧 Email Sender
 
@@ -334,4 +334,3 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 ⭐ Star this repo if you found it useful!
 
 </div>
-]]>
