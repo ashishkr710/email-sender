@@ -39,7 +39,7 @@ const EmailTemplate: React.FC<EmailTemplateProps> = ({
           className="form-input"
           value={template.subject}
           onChange={(e) => onChange({ ...template, subject: e.target.value })}
-          placeholder="Application for {title} role"
+          placeholder="Application for SDE 1 role"
         />
       </div>
 

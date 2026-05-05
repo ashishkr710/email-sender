@@ -1,5 +1,30 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+
+# Environment variables (contains SMTP credentials)
 .env
+.env.local
+.env.*.local
+
+# Uploaded files
 uploads/
+
+# Logs
 *.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+*.xlsx
